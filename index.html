@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7f5">
-  <title>今日待辦</title>
+  <meta name="description" content="簡單清楚的個人待辦清單，免登入，資料保存在自己的瀏覽器。">
+  <title>今日待辦｜Personal Todo</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -18,21 +19,43 @@
 
     <section class="todo-card" aria-labelledby="list-title">
       <form id="todo-form" class="add-form">
-        <label class="sr-only" for="todo-input">新增待辦事項</label>
+        <label class="sr-only" for="todo-input">待辦事項</label>
         <input id="todo-input" name="todo" type="text" maxlength="120" placeholder="新增一件待辦事項…" autocomplete="off" required>
+        <label class="date-field" for="todo-date">
+          <span>到期日</span>
+          <input id="todo-date" name="dueDate" type="date" aria-label="選填到期日">
+        </label>
         <button class="add-button" type="submit">新增</button>
       </form>
 
       <div class="list-heading">
-        <h2 id="list-title">待辦清單</h2>
-        <span id="task-count" class="task-count" aria-live="polite">0 件待辦</span>
+        <div>
+          <h2 id="list-title">待辦清單</h2>
+          <p id="task-summary" class="task-summary" aria-live="polite">目前沒有任務</p>
+        </div>
+        <button id="clear-completed" class="text-button" type="button" hidden>清除已完成</button>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="篩選待辦事項">
+        <button class="filter-button is-selected" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="filter-button" type="button" data-filter="active" aria-pressed="false">待辦</button>
+        <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">已完成</button>
       </div>
 
       <ul id="todo-list" class="todo-list" aria-label="待辦事項"></ul>
       <p id="empty-state" class="empty-state">目前沒有待辦，新增一件開始吧。</p>
+
+      <div class="data-tools">
+        <span>清單保存在這個瀏覽器</span>
+        <div class="data-actions">
+          <button id="export-button" class="text-button" type="button">匯出備份</button>
+          <button id="import-button" class="text-button" type="button">匯入備份</button>
+          <input id="import-file" class="sr-only" type="file" accept="application/json,.json" aria-label="選擇 JSON 備份檔">
+        </div>
+      </div>
     </section>
 
-    <footer class="page-footer">資料只存在這個瀏覽器中</footer>
+    <footer class="page-footer">不需要登入，也不會把資料送到伺服器</footer>
   </main>
 </body>
 </html>
