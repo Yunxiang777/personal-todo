@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <title>今日待辦</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="page-header">
+      <p class="eyebrow">PERSONAL TODO</p>
+      <h1>把今天，整理清楚。</h1>
+      <p class="subtitle">一次處理一件事，就很好。</p>
+    </header>
+
+    <section class="todo-card" aria-labelledby="list-title">
+      <form id="todo-form" class="add-form">
+        <label class="sr-only" for="todo-input">新增待辦事項</label>
+        <input id="todo-input" name="todo" type="text" maxlength="120" placeholder="新增一件待辦事項…" autocomplete="off" required>
+        <button class="add-button" type="submit">新增</button>
+      </form>
+
+      <div class="list-heading">
+        <h2 id="list-title">待辦清單</h2>
+        <span id="task-count" class="task-count" aria-live="polite">0 件待辦</span>
+      </div>
+
+      <ul id="todo-list" class="todo-list" aria-label="待辦事項"></ul>
+      <p id="empty-state" class="empty-state">目前沒有待辦，新增一件開始吧。</p>
+    </section>
+
+    <footer class="page-footer">資料只存在這個瀏覽器中</footer>
+  </main>
+</body>
+</html>
