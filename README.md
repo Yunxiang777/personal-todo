@@ -1,13 +1,23 @@
 # Personal Todo
 
-A small personal to-do list project maintained by its owner with help from AI coding agents.
+一個簡單、清楚的個人待辦清單，幫你記下今天要做的事。輸入任務後，可以標記完成或刪除；清單會保存在目前使用的瀏覽器中，方便下次接著使用。
 
-## Features
+## 功能
 
-- Add tasks, mark them complete, and delete them.
-- Keep tasks in this browser with `localStorage`.
-- Open `index.html` directly; no install or build step is needed.
+- 新增待辦事項
+- 標記完成或未完成
+- 刪除待辦事項
+- 使用瀏覽器 `localStorage` 保存資料
+- 不需要安裝套件或啟動伺服器
 
-## Project authorship
+## 開始使用
 
-The initial project setup and code changes are produced with AI assistance. The repository keeps this visible through its documentation and Git commit history. The owner reviews and directs changes.
+直接用瀏覽器開啟 `index.html` 即可。
+
+## 資料保存
+
+待辦資料只保存在目前瀏覽器的本機儲存空間，不會自動同步到其他裝置。清除瀏覽器資料可能會移除清單內容。
+
+## 專案說明
+
+這是由專案擁有者與 AI coding agent 協作開發的個人專案。AI agent 協助撰寫和維護程式碼，專案擁有者負責提出需求、檢視並決定變更。
