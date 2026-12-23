@@ -48,6 +48,8 @@ GitHub Pages 官方設定說明：[設定發佈來源](https://docs.github.com/e
 | `README.md` | 專案介紹、使用方式與維護說明 |
 | `AGENTS.md` | 提供 AI coding agent 的專案協作指引 |
 | `.gitignore` | 排除不應提交的本機檔案 |
+| `playwright.config.js`、`tests/` | Playwright 瀏覽器操作測試與本機測試伺服器 |
+| `package.json`、`package-lock.json` | Playwright 開發依賴與測試指令 |
 
 ## 維護方式
 
@@ -60,6 +62,18 @@ git push
 ```
 
 網站不需要編譯。修改 HTML、CSS 或 JavaScript 後，可直接在瀏覽器重新整理檢視；推送到 `main` 後 GitHub Pages 會更新線上版本。
+
+### 使用 Playwright 驗證操作流程
+
+本機可用 Playwright 在 Chromium 測試新增待辦、完成狀態、篩選、編輯、重新載入後保留資料，以及清除已完成事項前的確認提示。測試使用獨立的瀏覽器環境，不會碰到平常瀏覽器裡的待辦資料。
+
+```bash
+npm install
+npx playwright install chromium
+npm run test:e2e:visible
+```
+
+`test:e2e:visible` 會開啟可見的 Chromium 視窗並放慢操作，方便觀察測試步驟。也可執行 `npm run test:e2e:ui` 開啟 Playwright 測試介面，或執行 `npm run test:e2e` 在背景快速檢查。
 
 ## AI 協作與專案作者說明
 
